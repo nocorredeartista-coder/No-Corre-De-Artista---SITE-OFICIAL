@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
 import { 
   Plus, 
   MessageSquare, 
@@ -9,7 +9,8 @@ import {
   MapPin,
   Calendar,
   Instagram,
-  Heart
+  Heart,
+  Check
 } from 'lucide-react';
 import { 
   SERVICOS_MUSICAIS, 
@@ -19,10 +20,12 @@ import {
   EXPERIENCE_STAGE,
   EXTRAS,
   COMBOS,
+  EVENT_PACKAGES,
+  EVENT_EXTRAS,
   WHATSAPP_NUMBER,
   LOVE_LOVE_LESTE_FORM_URL 
 } from './constants';
-import { FormData } from './types';
+import { FormData, EventFormData } from './types';
 
 function SectionTitle({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
@@ -70,16 +73,19 @@ function ServiceCard({ service, color = 'purple' }: { service: any, color?: 'pur
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
-      className={`relative p-6 bg-brand-graphite border ${accentBorder} rounded-xl transition-all duration-300 ${accentGlow} flex flex-col h-full`}
+      className={`relative p-6 bg-brand-graphite border ${accentBorder} rounded-xl transition-all duration-300 ${accentGlow} flex flex-col h-full overflow-hidden`}
     >
       {service.highlighted && (
-        <div className={`absolute -top-2.5 right-5 px-3 py-1 rounded text-[9px] font-black uppercase tracking-widest ${isPurple ? 'bg-brand-purple' : 'bg-brand-blue'} text-white`}>
-          Recomendado
+        <div className={`absolute -top-2.5 right-5 px-3 py-1 rounded text-[9px] font-black uppercase tracking-widest ${isPurple ? 'bg-brand-purple' : 'bg-brand-blue'} text-white z-10`}>
+          {service.id.startsWith('event') ? 'Destaque' : 'Recomendado'}
         </div>
       )}
       
-      <div className="mb-4">
+      <div className="mb-4 relative z-10">
         <h3 className="text-xs font-bold uppercase tracking-widest text-brand-gray mb-1">{service.name}</h3>
+        {service.subtitle && (
+          <p className="text-[10px] text-white/50 font-medium uppercase tracking-wider mb-2 leading-tight">{service.subtitle}</p>
+        )}
         <div className="flex items-baseline gap-2">
           <span className="text-3xl font-black font-display text-white">
             {service.price}
@@ -92,7 +98,7 @@ function ServiceCard({ service, color = 'purple' }: { service: any, color?: 'pur
         </div>
       </div>
 
-      <ul className="space-y-2.5 mb-8 flex-grow">
+      <ul className="space-y-2.5 mb-6 flex-grow relative z-10">
         {service.features.map((feature: string, idx: number) => (
           <li key={idx} className="flex items-start gap-2 text-[11px] text-brand-gray font-medium leading-tight">
             <div className={`w-1.5 h-1.5 rounded-full mt-1 flex-shrink-0 ${isPurple ? 'bg-brand-purple' : 'bg-brand-blue'}`} />
@@ -101,9 +107,16 @@ function ServiceCard({ service, color = 'purple' }: { service: any, color?: 'pur
         ))}
       </ul>
 
+      {service.indication && (
+        <div className="mb-6 p-3 bg-white/5 rounded border border-white/5 relative z-10">
+          <p className="text-[9px] font-black uppercase tracking-widest text-brand-blue mb-1">Indicação:</p>
+          <p className="text-[10px] text-brand-gray font-medium leading-tight">{service.indication}</p>
+        </div>
+      )}
+
       <button 
         onClick={handleWhatsApp}
-        className={`w-full py-3.5 rounded-md font-bold uppercase tracking-widest text-[10px] transition-all flex items-center justify-center gap-2 group ${
+        className={`w-full py-3.5 rounded-md font-bold uppercase tracking-widest text-[10px] transition-all flex items-center justify-center gap-2 group relative z-10 ${
           service.highlighted 
             ? `${isPurple ? 'bg-brand-purple shadow-[0_4px_15px_rgba(188,19,254,0.3)]' : 'bg-brand-blue shadow-[0_4px_15px_rgba(0,210,255,0.3)]'} text-white` 
             : 'border border-[#333] text-white hover:bg-white/5'
@@ -111,6 +124,11 @@ function ServiceCard({ service, color = 'purple' }: { service: any, color?: 'pur
       >
         {service.ctaText}
       </button>
+
+      {/* Subtle background glow for highlighted event packs */}
+      {service.highlighted && service.id.startsWith('event') && (
+        <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-brand-purple/10 blur-2xl rounded-full" />
+      )}
     </motion.div>
   );
 }
@@ -126,13 +144,48 @@ export default function App() {
     orcamento: '',
   });
 
+  const [eventFormData, setEventFormData] = useState<EventFormData>({
+    nome: '',
+    whatsapp: '',
+    tipoEvento: '',
+    dataEvento: '',
+    local: '',
+    quantidadePessoas: '',
+    pacoteInteresse: '',
+    orcamento: '',
+  });
+
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
   const { scrollYProgress } = useScroll();
   const backgroundY = useTransform(scrollYProgress, [0, 1], ['0%', '20%']);
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const message = `Salve, vim pelo No Corre de Artista 🔥\nNome: ${formData.nomeCompleto}\nArtista: ${formData.nomeArtistico}\nServiço: ${formData.servicoDesejado}\nJá tenho música: ${formData.jaPossuiMusica}\nObjetivo: ${formData.objetivo}\nOrçamento: ${formData.orcamento}\nQuero fechar 🙏`;
+    
+    // Set submitted state before redirect
+    setIsSubmitted(true);
+    
+    // Redirect to WhatsApp
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+    
+    // Reset after some time
+    setTimeout(() => {
+      setIsSubmitted(false);
+    }, 5000);
+  };
+
+  const handleEventFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const message = `Salve, vim pelo No Corre de Artista 🎉\nNome: ${eventFormData.nome}\n\nEvento: ${eventFormData.tipoEvento}\nData: ${eventFormData.dataEvento}\nLocal: ${eventFormData.local}\nPessoas: ${eventFormData.quantidadePessoas}\n\nPacote: ${eventFormData.pacoteInteresse}\nOrçamento: ${eventFormData.orcamento}\n\nQuero montar minha festa 🙏`;
+    
+    setIsSubmitted(true);
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+    
+    setTimeout(() => {
+      setIsSubmitted(false);
+    }, 5000);
   };
 
   const scrollTo = (id: string) => {
@@ -159,6 +212,7 @@ export default function App() {
             <button onClick={() => scrollTo('audiovisual')} className="text-left text-brand-gray text-[11px] font-bold uppercase tracking-[0.2em] hover:text-white transition-colors pl-4">Audiovisual</button>
             <button onClick={() => scrollTo('design')} className="text-left text-brand-gray text-[11px] font-bold uppercase tracking-[0.2em] hover:text-white transition-colors pl-4">Design & Capas</button>
             <button onClick={() => scrollTo('camping')} className="text-left text-brand-gray text-[11px] font-bold uppercase tracking-[0.2em] hover:text-white transition-colors pl-4">Camping de Clipe</button>
+            <button onClick={() => scrollTo('eventos')} className="text-left text-brand-gray text-[11px] font-bold uppercase tracking-[0.2em] hover:text-white transition-colors pl-4">Festas & Eventos</button>
             <button onClick={() => scrollTo('palco')} className="text-left text-brand-gray text-[11px] font-bold uppercase tracking-[0.2em] hover:text-white transition-colors pl-4">Vagas & Palco</button>
           </nav>
         </div>
@@ -171,6 +225,26 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="flex-1 md:ml-[300px] p-6 md:p-12 flex flex-col gap-16 relative z-10">
+        {/* Success Feedback Overlay */}
+        <AnimatePresence>
+          {isSubmitted && (
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              className="fixed bottom-10 left-1/2 -translate-x-1/2 md:left-[calc(50%+150px)] z-[100] bg-brand-graphite border border-brand-purple p-6 rounded-2xl shadow-[0_0_30px_rgba(188,19,254,0.3)] flex items-center gap-4"
+            >
+              <div className="w-12 h-12 rounded-full bg-brand-purple flex items-center justify-center shadow-[0_0_20px_rgba(188,19,254,0.5)]">
+                <Check className="w-7 h-7 text-white stroke-[3px]" />
+              </div>
+              <div>
+                <h4 className="font-display font-black uppercase text-white tracking-widest text-sm leading-none mb-1">Corre enviado!</h4>
+                <p className="text-brand-gray text-[10px] font-bold uppercase tracking-wider">Redirecionando para o WhatsApp...</p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         {/* Floating WhatsApp for mobile */}
         <motion.a
           href={`https://wa.me/${WHATSAPP_NUMBER}`}
@@ -239,7 +313,7 @@ export default function App() {
               <span className="bg-[#ff3b30] text-white px-3 py-1 rounded text-[10px] font-black tracking-widest uppercase">Vagas Limitadas</span>
             </h4>
             <p className="text-white opacity-80 text-sm md:text-base font-medium max-w-xl">
-              Gravação coletiva em locação estratégica. 10 clipes no dia por apenas R$400 por artista.
+              Gravação coletiva em locação estratégica. apenas R$399 A VAGA por artista.
             </p>
           </div>
           <button 
@@ -346,6 +420,117 @@ export default function App() {
             </div>
             <div className="p-6 border border-dashed border-[#333] rounded-lg">
               <p className="text-[10px] text-brand-gray font-medium uppercase tracking-widest text-center">Precisa de algo específico? Chama no zap que a gente desenrola.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Festas & Eventos Section */}
+        <section id="eventos" className="flex flex-col gap-12 border-t border-[#222] pt-16">
+          <SectionTitle title="FESTAS & EVENTOS" subtitle="Estrutura Completa" />
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {EVENT_PACKAGES.items.map(item => (
+              <ServiceCard 
+                key={item.id} 
+                service={item} 
+                color={item.highlighted ? 'purple' : 'white'} 
+              />
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start bg-white/5 p-8 md:p-12 rounded-[2rem] border border-white/5">
+            <div>
+              <h3 className="font-display text-3xl font-black uppercase text-white mb-6">Extras (Eventos)</h3>
+              <div className="grid grid-cols-1 gap-4">
+                {EVENT_EXTRAS.map((extra, idx) => (
+                  <div key={idx} className="flex items-center justify-between p-4 bg-brand-graphite rounded-lg border border-[#222]">
+                    <span className="text-xs font-bold uppercase tracking-widest text-white">{extra.name}</span>
+                    <span className="text-[10px] font-black text-brand-blue">{extra.price}</span>
+                  </div>
+                ))}
+              </div>
+              
+              <div className="mt-12 p-8 bg-brand-purple/10 border border-brand-purple/20 rounded-2xl relative overflow-hidden group">
+                <div className="relative z-10">
+                  <h4 className="font-display text-2xl font-black uppercase text-white mb-2 italic">Sua festa pode ser simples...</h4>
+                  <h4 className="font-display text-4xl font-black uppercase text-brand-purple mb-6 italic leading-none">ou pode ser inesquecível</h4>
+                  <button 
+                    onClick={() => scrollTo('contato-eventos')}
+                    className="px-8 py-4 bg-brand-purple text-white font-black uppercase tracking-widest text-xs rounded-md shadow-lg hover:scale-105 transition-transform"
+                  >
+                    👉 Quero meu evento agora
+                  </button>
+                </div>
+                <div className="absolute top-0 right-0 w-24 h-24 bg-brand-purple/20 blur-2xl rounded-full translate-x-1/2 -translate-y-1/2" />
+              </div>
+            </div>
+
+            <div id="contato-eventos">
+              <h3 className="font-display text-3xl font-black uppercase text-white mb-6">Mande sua Ideia</h3>
+              <form onSubmit={handleEventFormSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-black uppercase tracking-widest text-brand-gray ml-2">Nome</label>
+                    <input required type="text" value={eventFormData.nome} onChange={e => setEventFormData({...eventFormData, nome: e.target.value})}
+                      className="w-full bg-brand-graphite border border-[#333] rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-purple"/>
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-black uppercase tracking-widest text-brand-gray ml-2">WhatsApp</label>
+                    <input required type="tel" value={eventFormData.whatsapp} onChange={e => setEventFormData({...eventFormData, whatsapp: e.target.value})}
+                      className="w-full bg-brand-graphite border border-[#333] rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-purple"/>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-black uppercase tracking-widest text-brand-gray ml-2">Tipo de Evento</label>
+                    <select required value={eventFormData.tipoEvento} onChange={e => setEventFormData({...eventFormData, tipoEvento: e.target.value})}
+                      className="w-full bg-brand-graphite border border-[#333] rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-purple appearance-none">
+                      <option value="">Selecione</option>
+                      <option value="Aniversário">Aniversário</option>
+                      <option value="Casamento">Casamento</option>
+                      <option value="Evento familiar">Evento familiar</option>
+                      <option value="Evento corporativo">Evento corporativo</option>
+                      <option value="Outro">Outro</option>
+                    </select>
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-black uppercase tracking-widest text-brand-gray ml-2">Data do Evento</label>
+                    <input required type="text" value={eventFormData.dataEvento} onChange={e => setEventFormData({...eventFormData, dataEvento: e.target.value})}
+                      className="w-full bg-brand-graphite border border-[#333] rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-purple" placeholder="Ex: 25/12/2026"/>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-black uppercase tracking-widest text-brand-gray ml-2">Local (Bairro/Região)</label>
+                    <input required type="text" value={eventFormData.local} onChange={e => setEventFormData({...eventFormData, local: e.target.value})}
+                      className="w-full bg-brand-graphite border border-[#333] rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-purple"/>
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-black uppercase tracking-widest text-brand-gray ml-2">Qtd de Pessoas</label>
+                    <input required type="text" value={eventFormData.quantidadePessoas} onChange={e => setEventFormData({...eventFormData, quantidadePessoas: e.target.value})}
+                      className="w-full bg-brand-graphite border border-[#333] rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-purple"/>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-black uppercase tracking-widest text-brand-gray ml-2">Pacote</label>
+                    <select required value={eventFormData.pacoteInteresse} onChange={e => setEventFormData({...eventFormData, pacoteInteresse: e.target.value})}
+                      className="w-full bg-brand-graphite border border-[#333] rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-purple appearance-none">
+                      <option value="">Selecione</option>
+                      {EVENT_PACKAGES.items.map(p => <option key={p.id} value={p.name}>{p.name}</option>)}
+                      <option value="Customizado">Personalizado</option>
+                    </select>
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-[9px] font-black uppercase tracking-widest text-brand-gray ml-2">Orçamento</label>
+                    <input required type="text" value={eventFormData.orcamento} onChange={e => setEventFormData({...eventFormData, orcamento: e.target.value})}
+                      className="w-full bg-brand-graphite border border-[#333] rounded px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-purple" placeholder="R$"/>
+                  </div>
+                </div>
+                <button type="submit" className="w-full py-4 bg-brand-purple text-white font-black uppercase text-xs tracking-widest rounded-md shadow-lg hover:scale-[1.02] transition-transform">
+                  Solicitar Orçamento ⚡
+                </button>
+              </form>
             </div>
           </div>
         </section>

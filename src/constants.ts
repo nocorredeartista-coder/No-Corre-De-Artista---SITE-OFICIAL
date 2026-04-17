@@ -66,7 +66,7 @@ export const STREET_CLIPE: ServiceCategory = {
     {
       id: 'camping-clipe',
       name: 'Camping de Clipe',
-      price: 'R$400 por vaga',
+      price: 'R$399 por vaga',
       features: ['Gravação de street clipes em formato coletivo', '20 vagas por edição', 'Até 10 clipes gravados no dia', 'Locação estratégica na cidade', 'Ideal para conteúdo rápido e lançamento'],
       ctaText: 'Quero garantir minha vaga',
       highlighted: true,
@@ -135,3 +135,54 @@ export const COMBOS: ServiceCategory = {
     },
   ],
 };
+
+export const EVENT_PACKAGES: ServiceCategory = {
+  title: '🎉 FESTAS & EVENTOS',
+  items: [
+    {
+      id: 'event-start',
+      name: 'PACOTE START',
+      subtitle: 'Entrada ideal para eventos pequenos',
+      price: 'R$900 a R$1.300',
+      features: ['Flyer digital (convite)', 'DJ (até 4h)', '1 caixa de som básica (ambiente pequeno)', 'Apoio na organização'],
+      indication: 'Aniversários simples, resenha, eventos pequenos',
+      ctaText: '👉 Quero montar minha festa',
+    },
+    {
+      id: 'event-vibe',
+      name: 'PACOTE VIBE',
+      subtitle: 'Onde começa a experiência',
+      price: 'R$1.500 a R$2.200',
+      features: ['Flyer + arte de divulgação', 'DJ + som profissional', '1 atração (cantor ou grupo de samba)'],
+      indication: 'Aniversários maiores, eventos familiares',
+      ctaText: '👉 Quero minha festa com vibe',
+    },
+    {
+      id: 'event-experience',
+      name: 'PACOTE EXPERIÊNCIA',
+      subtitle: 'Evento estruturado de verdade',
+      price: 'R$2.800 a R$3.800',
+      features: ['Identidade visual + flyers', 'DJ + som completo', 'Cantor ou grupo de samba', 'Animador (adulto ou infantil)'],
+      indication: 'Eventos médios, festas com público',
+      ctaText: '👉 Quero evento completo',
+    },
+    {
+      id: 'event-impact',
+      name: 'PACOTE IMPACTO',
+      subtitle: 'Evento grande, profissional e memorável',
+      price: 'R$4.500 a R$6.500+',
+      highlighted: true,
+      features: ['Produção completa', 'DJ + som completo', 'Cantor + grupo de samba', 'Animador profissional', 'Brinquedo infantil', 'Decoração', 'Direção completa (roteiro da festa)'],
+      indication: 'Casamento, formatura, eventos grandes',
+      ctaText: '🔥 Quero evento de impacto',
+    },
+  ],
+};
+
+export const EVENT_EXTRAS = [
+  { name: 'Iluminação', price: 'R$200 a R$2000' },
+  { name: 'Fotógrafo', price: 'R$250 a R$3000' },
+  { name: 'Filmagem', price: 'R$300 a R$5000' },
+  { name: 'Horas extras', price: 'R$150 a R$300/h' },
+  { name: 'Atração extra', price: 'R$300 a R$5000' },
+];
