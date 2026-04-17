@@ -186,3 +186,22 @@ export const EVENT_EXTRAS = [
   { name: 'Horas extras', price: 'R$150 a R$300/h' },
   { name: 'Atração extra', price: 'R$300 a R$5000' },
 ];
+
+export const MOB_WHATSAPP_NUMBER = '5511939104626';
+export const MOB_APP_URL = 'https://no-corre-mob.vercel.app/';
+
+export const MOB_SERVICES = [
+  'Corridas particulares',
+  'Transporte para shows e eventos',
+  'Levar e buscar em consultas (idosos e famílias)',
+  'Transporte para gravações, instrumentos e produções',
+  'Corridas agendadas',
+];
+
+export const MOB_DIFFERENTIALS = [
+  'Atendimento humano',
+  'Segurança e confiança',
+  'Motorista com cuidado e atenção',
+  'Playlist personalizada na viagem',
+  'Foco em artistas e comunidade',
+];

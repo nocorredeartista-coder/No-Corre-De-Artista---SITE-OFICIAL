@@ -10,7 +10,10 @@ import {
   Calendar,
   Instagram,
   Heart,
-  Check
+  Check,
+  Car,
+  Shield,
+  Navigation
 } from 'lucide-react';
 import { 
   SERVICOS_MUSICAIS, 
@@ -22,6 +25,10 @@ import {
   COMBOS,
   EVENT_PACKAGES,
   EVENT_EXTRAS,
+  MOB_WHATSAPP_NUMBER,
+  MOB_APP_URL,
+  MOB_SERVICES,
+  MOB_DIFFERENTIALS,
   WHATSAPP_NUMBER,
   LOVE_LOVE_LESTE_FORM_URL 
 } from './constants';
@@ -213,6 +220,7 @@ export default function App() {
             <button onClick={() => scrollTo('design')} className="text-left text-brand-gray text-[11px] font-bold uppercase tracking-[0.2em] hover:text-white transition-colors pl-4">Design & Capas</button>
             <button onClick={() => scrollTo('camping')} className="text-left text-brand-gray text-[11px] font-bold uppercase tracking-[0.2em] hover:text-white transition-colors pl-4">Camping de Clipe</button>
             <button onClick={() => scrollTo('eventos')} className="text-left text-brand-gray text-[11px] font-bold uppercase tracking-[0.2em] hover:text-white transition-colors pl-4">Festas & Eventos</button>
+            <button onClick={() => scrollTo('mob')} className="text-left text-brand-gray text-[11px] font-bold uppercase tracking-[0.2em] hover:text-white transition-colors pl-4">Transporte Mob</button>
             <button onClick={() => scrollTo('palco')} className="text-left text-brand-gray text-[11px] font-bold uppercase tracking-[0.2em] hover:text-white transition-colors pl-4">Vagas & Palco</button>
           </nav>
         </div>
@@ -532,6 +540,100 @@ export default function App() {
                 </button>
               </form>
             </div>
+          </div>
+        </section>
+
+        {/* No Corre Mob Section */}
+        <section id="mob" className="flex flex-col gap-12 border-t border-[#222] pt-16">
+          <SectionTitle title="NO CORRE MOB" subtitle="Mobilidade & Respeito" />
+          
+          <div className="bg-brand-graphite rounded-[2rem] border border-brand-blue/30 overflow-hidden relative">
+            <div className="grid grid-cols-1 lg:grid-cols-2">
+              <div className="p-8 md:p-12 border-r border-[#222]">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-10 h-10 rounded-lg bg-brand-blue flex items-center justify-center">
+                    <Car className="text-black w-6 h-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-2xl font-black uppercase text-white leading-none">Seu corre com segurança</h3>
+                    <p className="text-[10px] text-brand-blue font-bold uppercase tracking-widest">Transporte para o dia a dia</p>
+                  </div>
+                </div>
+                
+                <h4 className="text-sm font-bold text-white mb-6 leading-relaxed">Transporte personalizado para artistas, mulheres, público LGBTQIAPN+, idosos e famílias que buscam confiança e respeito.</h4>
+                
+                <div className="space-y-4 mb-10">
+                  {MOB_SERVICES.map((s, i) => (
+                    <div key={i} className="flex items-center gap-4 text-xs font-bold text-brand-gray">
+                      <div className="w-1 h-1 rounded-full bg-brand-blue" />
+                      {s}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="p-6 bg-white/5 rounded-xl border border-white/5 inline-block">
+                  <p className="text-[9px] font-black uppercase tracking-[0.2em] text-brand-blue mb-1">Valor Médio</p>
+                  <p className="text-2xl font-black font-display text-white mb-2">R$4,00 <span className="text-sm font-medium opacity-50">por km</span></p>
+                  <p className="text-[10px] text-brand-gray font-medium uppercase tracking-widest">+ taxa base de acordo com o serviço</p>
+                </div>
+              </div>
+
+              <div className="p-8 md:p-12 flex flex-col justify-between bg-noise-heavy relative">
+                <div className="space-y-8 relative z-10">
+                  <div>
+                    <h4 className="font-display text-xl font-black uppercase text-white mb-4 flex items-center gap-2">
+                      <Shield className="w-5 h-5 text-brand-blue" /> Diferencial
+                    </h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {MOB_DIFFERENTIALS.map((d, i) => (
+                        <div key={i} className="flex items-center gap-2 border border-[#333] p-3 rounded text-[10px] font-bold text-white uppercase tracking-wider">
+                          <Check className="w-3 h-3 text-brand-blue" /> {d}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="p-6 border border-brand-blue/20 bg-brand-blue/5 rounded-xl">
+                    <h5 className="text-[10px] font-black uppercase tracking-widest text-brand-blue mb-3">Use o No Corre Mob para:</h5>
+                    <ul className="grid grid-cols-2 gap-y-2 text-[10px] font-bold text-white/70 uppercase">
+                      <li>• Ir para o estúdio</li>
+                      <li>• Chegar nos eventos</li>
+                      <li>• Voltar com segurança</li>
+                      <li>• Levar sua família</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="mt-12 flex flex-col sm:flex-row gap-4 relative z-10">
+                  <button 
+                    onClick={() => window.open(`https://wa.me/${MOB_WHATSAPP_NUMBER}?text=${encodeURIComponent("Salve, vim pelo SITE DO No Corre DE ARTISTA🚗\nQuero agendar uma corrida!")}`)}
+                    className="flex-1 py-4 bg-brand-blue text-black font-black uppercase tracking-widest text-xs rounded-md shadow-lg flex items-center justify-center gap-3 hover:scale-105 transition-transform"
+                  >
+                    Agendar Corrida <Navigation className="w-4 h-4" />
+                  </button>
+                  <button 
+                    onClick={() => window.open(MOB_APP_URL, '_blank')}
+                    className="flex-1 py-4 border-2 border-brand-blue text-brand-blue font-black uppercase tracking-widest text-xs rounded-md hover:bg-brand-blue/10 transition-all flex items-center justify-center gap-3"
+                  >
+                    Acessar Plataforma <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
+                
+                {/* Background graphic */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] bg-brand-blue/5 blur-[100px] pointer-events-none" />
+              </div>
+            </div>
+          </div>
+
+          <div className="p-10 border border-dashed border-[#333] rounded-[2rem] text-center max-w-2xl mx-auto">
+            <h4 className="font-display text-4xl font-black uppercase italic text-white mb-4">Seu corre não pode parar</h4>
+            <p className="text-brand-gray font-bold uppercase tracking-widest text-xs mb-8">Vai com quem te leva com segurança e confiança.</p>
+            <button 
+              onClick={() => window.open(`https://wa.me/${MOB_WHATSAPP_NUMBER}`)}
+              className="px-10 py-5 bg-white text-black font-black uppercase tracking-widest text-sm rounded-full shadow-[0_4px_30px_rgba(255,255,255,0.2)] hover:scale-105 transition-transform"
+            >
+              Agendar Agora ⚡
+            </button>
           </div>
         </section>
 
