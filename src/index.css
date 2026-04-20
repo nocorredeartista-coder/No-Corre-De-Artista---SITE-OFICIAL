@@ -58,3 +58,11 @@ body {
 .camping-gradient {
   background: linear-gradient(90deg, #001a20, rgba(0, 210, 255, 0.13));
 }
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

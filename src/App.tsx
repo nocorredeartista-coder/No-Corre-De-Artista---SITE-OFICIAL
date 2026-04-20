@@ -36,12 +36,12 @@ import { FormData, EventFormData } from './types';
 
 function SectionTitle({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
-    <div className="mb-10">
+    <div className="mb-6 md:mb-10">
       <motion.p 
         initial={{ opacity: 0, y: 5 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="text-brand-gray font-bold uppercase tracking-widest text-[10px] mb-2"
+        className="text-brand-gray font-bold uppercase tracking-widest text-[9px] md:text-[10px] mb-2"
       >
         {subtitle}
       </motion.p>
@@ -50,7 +50,7 @@ function SectionTitle({ title, subtitle }: { title: string; subtitle?: string })
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ delay: 0.1 }}
-        className="font-display text-4xl md:text-5xl font-black uppercase tracking-compressed text-white leading-none"
+        className="font-display text-3xl md:text-5xl font-black uppercase tracking-compressed text-white leading-none"
       >
         {title}
       </motion.h2>
@@ -231,8 +231,20 @@ export default function App() {
         </div>
       </aside>
 
+      {/* Mobile Top Navigation */}
+      <header className="md:hidden fixed top-0 left-0 right-0 z-[60] bg-brand-near-black/80 backdrop-blur-xl border-b border-white/5 p-4 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-6 whitespace-nowrap min-w-max">
+          <div className="font-display font-black text-brand-purple uppercase text-sm mr-2">No Corre</div>
+          <button onClick={() => scrollTo('servicos-musicais')} className="text-[9px] font-black uppercase tracking-widest text-white/50 hover:text-brand-blue active:text-brand-blue">Música</button>
+          <button onClick={() => scrollTo('audiovisual')} className="text-[9px] font-black uppercase tracking-widest text-white/50 hover:text-brand-blue active:text-brand-blue">Vídeo</button>
+          <button onClick={() => scrollTo('eventos')} className="text-[9px] font-black uppercase tracking-widest text-white/50 hover:text-brand-blue active:text-brand-blue">Eventos</button>
+          <button onClick={() => scrollTo('mob')} className="text-[9px] font-black uppercase tracking-widest text-white/50 hover:text-brand-blue active:text-brand-blue">Mob</button>
+          <button onClick={() => scrollTo('palco')} className="text-[9px] font-black uppercase tracking-widest text-white/50 hover:text-brand-blue active:text-brand-blue">Palco</button>
+        </div>
+      </header>
+
       {/* Main Content Area */}
-      <main className="flex-1 md:ml-[300px] p-6 md:p-12 flex flex-col gap-16 relative z-10">
+      <main className="flex-1 md:ml-[300px] p-5 md:p-12 flex flex-col gap-12 md:gap-24 relative z-10 pt-24 md:pt-12">
         {/* Success Feedback Overlay */}
         <AnimatePresence>
           {isSubmitted && (
@@ -264,32 +276,33 @@ export default function App() {
         </motion.a>
 
         {/* Hero Section */}
-        <header className="flex flex-col gap-6 pt-10 md:pt-0">
+        <header className="flex flex-col gap-6 pt-4 md:pt-0">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-[9px] font-bold tracking-[0.2em] uppercase text-brand-blue w-fit"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-[8px] md:text-[9px] font-bold tracking-[0.2em] uppercase text-brand-blue w-fit"
           >
             <Star className="w-3 h-3 fill-brand-blue" /> +100 artistas impulsionados
           </motion.div>
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="font-display text-6xl md:text-[5.5rem] leading-[0.85] font-black uppercase tracking-tighter hero-text-gradient max-w-4xl"
+            className="font-display text-[2.5rem] md:text-[5.5rem] leading-[0.95] md:leading-[0.85] font-black uppercase tracking-tighter max-w-4xl"
           >
-            Transforme sua <br /> ideia em música profissional
+            <span className="hero-text-gradient">Transforme sua ideia em</span> <br /> 
+            <span className="text-brand-purple drop-shadow-[0_0_15px_rgba(188,19,254,0.4)]">Música Profissional</span>
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-brand-gray text-lg md:text-xl font-medium max-w-lg leading-relaxed"
+            className="text-brand-gray text-base md:text-xl font-medium max-w-lg leading-relaxed"
           >
             O corre é seu, a produção é nossa. Do beat ao lançamento, entregamos o kit completo para você estourar.
           </motion.p>
-          <div className="flex gap-4 mt-4">
-            <button onClick={() => scrollTo('contato')} className="px-6 py-4 bg-brand-purple text-white shadow-[0_4px_15px_rgba(188,19,254,0.3)] rounded-md font-bold uppercase tracking-widest text-xs">Lançar meu som</button>
-            <button onClick={() => scrollTo('servicos-musicais')} className="px-6 py-4 border border-[#333] text-white rounded-md font-bold uppercase tracking-widest text-xs">Ver serviços</button>
+          <div className="flex flex-col sm:flex-row gap-3 md:gap-4 mt-4">
+            <button onClick={() => scrollTo('contato')} className="w-full sm:w-auto px-6 py-4 bg-brand-purple text-white shadow-[0_4px_15px_rgba(188,19,254,0.3)] rounded-md font-bold uppercase tracking-widest text-[10px] md:text-xs">Lançar meu som</button>
+            <button onClick={() => scrollTo('servicos-musicais')} className="w-full sm:w-auto px-6 py-4 border border-[#333] text-white rounded-md font-bold uppercase tracking-widest text-[10px] md:text-xs text-center border-white/10">Ver serviços</button>
           </div>
         </header>
 
@@ -549,7 +562,7 @@ export default function App() {
           
           <div className="bg-brand-graphite rounded-[2rem] border border-brand-blue/30 overflow-hidden relative">
             <div className="grid grid-cols-1 lg:grid-cols-2">
-              <div className="p-8 md:p-12 border-r border-[#222]">
+              <div className="p-8 md:p-12 border-b md:border-r border-[#222]">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-10 h-10 rounded-lg bg-brand-blue flex items-center justify-center">
                     <Car className="text-black w-6 h-6" />
